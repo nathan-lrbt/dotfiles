@@ -108,7 +108,7 @@ alias la='ls -a'
 alias ll='eza -lh --group'
 alias vpn='sudo openfortivpn remote.unige.ch -u lherbet1'
 alias f='fuck'
-alias update="yay -Syu --noconfirm && yay -Scc --noconfirm"
+alias update="yay -Syu --noconfirm --color always && sudo pacman -Scc --noconfirm"
 alias gh="exec ssh-agent zsh && ssh-add -k ~/.shh/github"
 alias cat="bat"
 alias tree="eza --tree --icons=always"
@@ -185,3 +185,6 @@ export SDKMAN_DIR="$HOME/.sdkman"
 
 # opencode
 export PATH=/home/nathan/.opencode/bin:$PATH
+
+autoload -U +X bashcompinit && bashcompinit
+complete -o nospace -C /usr/bin/terraform terraform
