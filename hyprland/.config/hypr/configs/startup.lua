@@ -1,0 +1,15 @@
+local terminal = "ghostty"
+hl.on("hyprland.start", function()
+  hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+  hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+
+  hl.exec_cmd(terminal, { workspace = "1" })
+  hl.exec_cmd("waybar")
+  hl.exec_cmd("nm-applet --indicator")
+  hl.exec_cmd("swaync")
+  hl.exec_cmd("hypridle & hyprpaper")
+  hl.exec_cmd("zen-browser", { workspace = "2 silent" })
+  hl.exec_cmd("discord & elecwhat & google-messages", { workspace = "10 silent" })
+  hl.exec_cmd("claude", { workspace = "special silent" })
+  hl.exec_cmd("keepassxc")
+end)
