@@ -101,17 +101,17 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 
 # Aliases
-alias ls='ls --color'
-alias vim='nvim'
-alias c='clear'
+alias ls="eza --color=always --long --git --no-filesize --sort=type --icons=always --no-time --no-user --no-permissions"
 alias la='ls -a'
 alias ll='eza -lh --group'
+alias tree="eza --tree --icons=always"
+alias vim='nvim'
+alias c='clear'
+alias ccd='cd; clear'
 alias vpn='sudo openfortivpn remote.unige.ch -u lherbet1'
 alias f='fuck'
 alias update="yay -Syu --noconfirm --color always && sudo pacman -Scc --noconfirm"
-alias gh="exec ssh-agent zsh && ssh-add -k ~/.shh/github"
 alias cat="bat"
-alias tree="eza --tree --icons=always"
 alias lazy="lazygit"
 alias jl="jupyter-lab --no-browser > /dev/null 2>&1 & disown && sleep 1 && jupyter server list | grep token | sed 's/ ::.*//' | wl-copy && printf 'link : ' && wl-paste"
 alias kee="cat ~/KeePassXC/.config | wl-copy -n && sleep 5s && wl-copy -c && c"
@@ -120,6 +120,10 @@ alias open="xdg-open"
 alias tsu="tailscale up"
 alias tsd="tailscale down"
 alias tss="tailscale status"
+alias tst='tailscale-toggle'
+alias nosleep="systemd-inhibit --what=sleep:idle:handle-lid-switch --who='Nathan' --why='long process' sleep infinity &"
+alias -='cd -'
+alias ..="cd .."
 
 # Toggle Tailscale connection
 tailscale-toggle() {
@@ -131,21 +135,13 @@ tailscale-toggle() {
     sudo tailscale up
   fi
 }
-alias tst='tailscale-toggle'
-alias nosleep="systemd-inhibit --what=sleep:idle:handle-lid-switch --who='Nathan' --why='long process' sleep infinity &"
-
-
-alias ls="eza --color=always --long --git --no-filesize --sort=type --icons=always --no-time --no-user --no-permissions"
-
 
 # thefuck alias
 eval $(thefuck --alias)
 
-
 # >>> conda initialize >>>
 . "/home/nathan/miniconda3/etc/profile.d/conda.sh"
 # <<< conda initialize <<<
-
 
 # pnpm
 export PNPM_HOME="/home/nathan/.local/share/pnpm"
@@ -154,24 +150,11 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
+
 # Shell integrations
 eval "$(fzf --zsh)"
 eval "$(zoxide init --cmd cd zsh)"
 
-# >>> conda initialize >>>
-# !! Contents within this block are managed by 'conda init' !!
-# __conda_setup="$('/home/nathan/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-# if [ $? -eq 0 ]; then
-#     eval "$__conda_setup"
-# else
-#     if [ -f "/home/nathan/miniconda3/etc/profile.d/conda.sh" ]; then
-#         . "/home/nathan/miniconda3/etc/profile.d/conda.sh"
-#     else
-#         export PATH="/home/nathan/miniconda3/bin:$PATH"
-#     fi
-# fi
-# unset __conda_setup
-# <<< conda initialize <<<
 conda() {
   unfunction conda
   __conda_setup="$('/home/nathan/miniconda3/bin/conda' 'shell.zsh' 'hook' 2>/dev/null)"
@@ -179,12 +162,12 @@ conda() {
   conda "$@"
 }
 
-#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
-export SDKMAN_DIR="$HOME/.sdkman"
-[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-
 # opencode
 export PATH=/home/nathan/.opencode/bin:$PATH
 
 autoload -U +X bashcompinit && bashcompinit
 complete -o nospace -C /usr/bin/terraform terraform
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"

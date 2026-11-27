@@ -7,3 +7,4 @@
 /zsh/.zshrc.orig
 /hyprland/.config/hypr/configs/monitors.conf
 /hyprlock/.config/hypr/hyprlock.conf
+/nvim/.config/nvim/lazy-lock.json
